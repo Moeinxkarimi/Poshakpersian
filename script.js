@@ -1399,29 +1399,46 @@ function initEvents() {
     }
   });
 
-  // Auth Form Submit (delegated)
-  document.addEventListener("submit", (e) => {
-    if (e.target.id === "auth-form") {
-      e.preventDefault();
-      const nameEl = document.getElementById("auth-name");
-      const phoneEl = document.getElementById("auth-phone");
-      const name = nameEl ? nameEl.value.trim() : "مشتری گرامی";
-      const phone = phoneEl ? phoneEl.value.trim() : "";
-      state.user = { name: name || "مشتری گرامی", phone };
-      saveJSON(STORAGE_KEYS.USER, state.user);
-      updateAccountButtonLabel();
-      openAccountModal();
-      showToast(`خوش آمدید، ${state.user.name}!`);
-    }
-  });
+  // PHP-backed customer authentication
+  document.addEventListener("submit", async (e) => {
+    if (e.target.id !== "auth-form") return;
+    e.preventDefault();
+    const nameEl=document.getElementById("auth-name");
+    const phone=document.getElementById("auth-phone")?.value.trim()||"";
+    const password=document.getElementById("auth-pass")?.value||"";
+    try {
+      const result=await apiPost(nameEl?"register":"login",{name:nameEl?.value.trim(),phone,password});
+      if(!result.ok) throw new Error(result.error||"ورود انجام نشد.");
+      state.user=result.user; updateAccountButtonLabel(); await refreshAccount(); openAccountModal();
+      showToast("ورود با موفقیت انجام شد.");
+    } catch(err) { showToast(err.message||"ارتباط با سرور برقرار نشد."); }
+  });;
 }
 
 // ---------- Boot ----------
-document.addEventListener("DOMContentLoaded", () => {
-  renderCategories();
-  renderProducts();
-  renderCart();
-  updateWishlistBadge();
-  updateAccountButtonLabel();
-  initEvents();
+let API_CSRF="";
+async function apiPost(action,payload){
+ if(!API_CSRF){const c=await fetch("/api.php?action=csrf",{credentials:"same-origin"});API_CSRF=(await c.json()).csrf||"";}
+ const r=await fetch("/api.php?action="+encodeURIComponent(action),{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":API_CSRF},body:JSON.stringify(payload)});
+ return await r.json();
+}
+async function refreshAccount(){
+ const r=await fetch("/api.php?action=account",{credentials:"same-origin"});const j=await r.json();
+ if(j.ok){state.user=j.user||null;state.orders=j.orders||[];updateAccountButtonLabel();}
+}
+async function loadProductsFromServer(){
+ try{
+  const r=await fetch("/api.php?action=products",{credentials:"same-origin"});const j=await r.json();
+  if(!j.ok||!Array.isArray(j.products)||!j.products.length)return;
+  const mapped=j.products.map(row=>{
+   const prev=PRODUCTS.find(p=>Number(p.id)===Number(row.id))||{};
+   return {...prev,id:Number(row.id),name:row.name,category:row.category,description:row.description||prev.description||"",price:Number(row.price),originalPrice:row.original_price===null?null:Number(row.original_price),image:row.image||null,svgType:prev.svgType||null,colors:prev.colors||[{name:"مشکی",hex:"#292929"}],sizes:prev.sizes||["تک‌سایز"],collections:prev.collections||["new"],fabric:prev.fabric||"",fit:prev.fit||"",length:prev.length||""};
+  });
+  PRODUCTS.splice(0,PRODUCTS.length,...mapped);
+ }catch(_){}
+}
+document.addEventListener("DOMContentLoaded",async()=>{
+ await loadProductsFromServer();
+ renderCategories();renderProducts();renderCart();updateWishlistBadge();updateAccountButtonLabel();initEvents();
+ try{const c=await fetch("/api.php?action=csrf",{credentials:"same-origin"});API_CSRF=(await c.json()).csrf||"";await refreshAccount();}catch(_){}
 });
