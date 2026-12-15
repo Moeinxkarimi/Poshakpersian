@@ -291,7 +291,7 @@ const state = {
   selectedVariants: {}, // { [productId]: { colorIndex, sizeIndex } }
   cart: loadJSON(STORAGE_KEYS.CART, []),
   wishlist: loadJSON(STORAGE_KEYS.WISHLIST, []),
-  user: loadJSON(STORAGE_KEYS.USER, null),
+  user: null,
   orders: loadJSON(STORAGE_KEYS.ORDERS, []),
 };
 
@@ -1169,27 +1169,26 @@ function initEvents() {
     document.getElementById("cart-footer").hidden = false;
   });
 
-  document.getElementById("checkout-form")?.addEventListener("submit", (e) => {
+  document.getElementById("checkout-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-    const orderId = `PM-${toPersianDigits(Math.floor(140500 + Math.random() * 89999))}`;
-
-    state.orders.unshift({
-      id: orderId,
-      total: subtotal + shipping,
-      itemsCount: state.cart.reduce((s, i) => s + i.qty, 0),
-      date: "امروز",
-    });
-    saveJSON(STORAGE_KEYS.ORDERS, state.orders);
-
-    state.cart = [];
-    saveJSON(STORAGE_KEYS.CART, state.cart);
-
-    document.getElementById("checkout-form").hidden = true;
-    document.getElementById("order-success-number").textContent = `شماره پیگیری سفارش: ${orderId}`;
-    document.getElementById("order-success-view").hidden = false;
-    renderCart();
+    if(!state.user){showToast("برای ثبت سفارش ابتدا وارد حساب کاربری شوید.");openAccountModal("login");return;}
+    const items=state.cart.map(item=>({id:item.productId,qty:item.qty}));
+    try{
+      const result=await apiPost("order",{
+        items,
+        name:document.getElementById("customer-name")?.value.trim()||"",
+        phone:document.getElementById("customer-phone")?.value.trim()||"",
+        city:document.getElementById("customer-city")?.value.trim()||"",
+        address:document.getElementById("customer-address")?.value.trim()||"",
+        postal_code:document.getElementById("customer-postal")?.value.trim()||""
+      });
+      if(!result.ok)throw new Error(result.error||"ثبت سفارش انجام نشد.");
+      state.cart=[];saveJSON(STORAGE_KEYS.CART,state.cart);
+      document.getElementById("checkout-form").hidden=true;
+      document.getElementById("order-success-number").textContent="شماره پیگیری سفارش: PM-"+toPersianDigits(result.order_id);
+      document.getElementById("order-success-view").hidden=false;
+      await refreshAccount();renderCart();
+    }catch(err){showToast(err.message||"ثبت سفارش انجام نشد.");}
   });
 
   document.getElementById("order-done-btn")?.addEventListener("click", () => {
@@ -1390,12 +1389,10 @@ function initEvents() {
       return;
     }
     if (target.id === "logout-btn") {
-      state.user = null;
-      saveJSON(STORAGE_KEYS.USER, null);
-      updateAccountButtonLabel();
-      openAccountModal("login");
-      showToast("از حساب کاربری خارج شدید.");
-      return;
+      apiPost("logout",{}).catch(()=>{});
+      state.user=null;state.orders=[];
+      updateAccountButtonLabel();openAccountModal("login");
+      showToast("از حساب کاربری خارج شدید.");return;
     }
   });
 
