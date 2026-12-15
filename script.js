@@ -291,7 +291,7 @@ const state = {
   selectedVariants: {}, // { [productId]: { colorIndex, sizeIndex } }
   cart: loadJSON(STORAGE_KEYS.CART, []),
   wishlist: loadJSON(STORAGE_KEYS.WISHLIST, []),
-  user: loadJSON(STORAGE_KEYS.USER, null),
+  user: null,
   orders: loadJSON(STORAGE_KEYS.ORDERS, []),
 };
 
@@ -1169,27 +1169,26 @@ function initEvents() {
     document.getElementById("cart-footer").hidden = false;
   });
 
-  document.getElementById("checkout-form")?.addEventListener("submit", (e) => {
+  document.getElementById("checkout-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-    const orderId = `PM-${toPersianDigits(Math.floor(140500 + Math.random() * 89999))}`;
-
-    state.orders.unshift({
-      id: orderId,
-      total: subtotal + shipping,
-      itemsCount: state.cart.reduce((s, i) => s + i.qty, 0),
-      date: "امروز",
-    });
-    saveJSON(STORAGE_KEYS.ORDERS, state.orders);
-
-    state.cart = [];
-    saveJSON(STORAGE_KEYS.CART, state.cart);
-
-    document.getElementById("checkout-form").hidden = true;
-    document.getElementById("order-success-number").textContent = `شماره پیگیری سفارش: ${orderId}`;
-    document.getElementById("order-success-view").hidden = false;
-    renderCart();
+    if(!state.user){showToast("برای ثبت سفارش ابتدا وارد حساب کاربری شوید.");openAccountModal("login");return;}
+    const items=state.cart.map(item=>({id:item.productId,qty:item.qty}));
+    try{
+      const result=await apiPost("order",{
+        items,
+        name:document.getElementById("customer-name")?.value.trim()||"",
+        phone:document.getElementById("customer-phone")?.value.trim()||"",
+        city:document.getElementById("customer-city")?.value.trim()||"",
+        address:document.getElementById("customer-address")?.value.trim()||"",
+        postal_code:document.getElementById("customer-postal")?.value.trim()||""
+      });
+      if(!result.ok)throw new Error(result.error||"ثبت سفارش انجام نشد.");
+      state.cart=[];saveJSON(STORAGE_KEYS.CART,state.cart);
+      document.getElementById("checkout-form").hidden=true;
+      document.getElementById("order-success-number").textContent="شماره پیگیری سفارش: PM-"+toPersianDigits(result.order_id);
+      document.getElementById("order-success-view").hidden=false;
+      await refreshAccount();renderCart();
+    }catch(err){showToast(err.message||"ثبت سفارش انجام نشد.");}
   });
 
   document.getElementById("order-done-btn")?.addEventListener("click", () => {
@@ -1390,38 +1389,53 @@ function initEvents() {
       return;
     }
     if (target.id === "logout-btn") {
-      state.user = null;
-      saveJSON(STORAGE_KEYS.USER, null);
-      updateAccountButtonLabel();
-      openAccountModal("login");
-      showToast("از حساب کاربری خارج شدید.");
-      return;
+      apiPost("logout",{}).catch(()=>{});
+      state.user=null;state.orders=[];
+      updateAccountButtonLabel();openAccountModal("login");
+      showToast("از حساب کاربری خارج شدید.");return;
     }
   });
 
-  // Auth Form Submit (delegated)
-  document.addEventListener("submit", (e) => {
-    if (e.target.id === "auth-form") {
-      e.preventDefault();
-      const nameEl = document.getElementById("auth-name");
-      const phoneEl = document.getElementById("auth-phone");
-      const name = nameEl ? nameEl.value.trim() : "مشتری گرامی";
-      const phone = phoneEl ? phoneEl.value.trim() : "";
-      state.user = { name: name || "مشتری گرامی", phone };
-      saveJSON(STORAGE_KEYS.USER, state.user);
-      updateAccountButtonLabel();
-      openAccountModal();
-      showToast(`خوش آمدید، ${state.user.name}!`);
-    }
-  });
+  // PHP-backed customer authentication
+  document.addEventListener("submit", async (e) => {
+    if (e.target.id !== "auth-form") return;
+    e.preventDefault();
+    const nameEl=document.getElementById("auth-name");
+    const phone=document.getElementById("auth-phone")?.value.trim()||"";
+    const password=document.getElementById("auth-pass")?.value||"";
+    try {
+      const result=await apiPost(nameEl?"register":"login",{name:nameEl?.value.trim(),phone,password});
+      if(!result.ok) throw new Error(result.error||"ورود انجام نشد.");
+      state.user=result.user; updateAccountButtonLabel(); await refreshAccount(); openAccountModal();
+      showToast("ورود با موفقیت انجام شد.");
+    } catch(err) { showToast(err.message||"ارتباط با سرور برقرار نشد."); }
+  });;
 }
 
 // ---------- Boot ----------
-document.addEventListener("DOMContentLoaded", () => {
-  renderCategories();
-  renderProducts();
-  renderCart();
-  updateWishlistBadge();
-  updateAccountButtonLabel();
-  initEvents();
+let API_CSRF="";
+async function apiPost(action,payload){
+ if(!API_CSRF){const c=await fetch("/api.php?action=csrf",{credentials:"same-origin"});API_CSRF=(await c.json()).csrf||"";}
+ const r=await fetch("/api.php?action="+encodeURIComponent(action),{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":API_CSRF},body:JSON.stringify(payload)});
+ return await r.json();
+}
+async function refreshAccount(){
+ const r=await fetch("/api.php?action=account",{credentials:"same-origin"});const j=await r.json();
+ if(j.ok){state.user=j.user||null;state.orders=j.orders||[];updateAccountButtonLabel();}
+}
+async function loadProductsFromServer(){
+ try{
+  const r=await fetch("/api.php?action=products",{credentials:"same-origin"});const j=await r.json();
+  if(!j.ok||!Array.isArray(j.products)||!j.products.length)return;
+  const mapped=j.products.map(row=>{
+   const prev=PRODUCTS.find(p=>Number(p.id)===Number(row.id))||{};
+   return {...prev,id:Number(row.id),name:row.name,category:row.category,description:row.description||prev.description||"",price:Number(row.price),originalPrice:row.original_price===null?null:Number(row.original_price),image:row.image||null,svgType:prev.svgType||null,colors:prev.colors||[{name:"مشکی",hex:"#292929"}],sizes:prev.sizes||["تک‌سایز"],collections:prev.collections||["new"],fabric:prev.fabric||"",fit:prev.fit||"",length:prev.length||""};
+  });
+  PRODUCTS.splice(0,PRODUCTS.length,...mapped);
+ }catch(_){}
+}
+document.addEventListener("DOMContentLoaded",async()=>{
+ await loadProductsFromServer();
+ renderCategories();renderProducts();renderCart();updateWishlistBadge();updateAccountButtonLabel();initEvents();
+ try{const c=await fetch("/api.php?action=csrf",{credentials:"same-origin"});API_CSRF=(await c.json()).csrf||"";await refreshAccount();}catch(_){}
 });

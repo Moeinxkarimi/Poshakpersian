@@ -1,0 +1,42 @@
+name: PHP validation and shared-hosting package
+on:
+  push:
+    branches: [php-mysql-fullstack]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, mbstring
+      - name: PHP syntax validation
+        run: |
+          find . -type f -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: Assemble public_html
+        run: |
+          mkdir -p package/public_html/src
+          cp index.html script.js style.css api.php config.php .htaccess package/public_html/
+          cp -R app admin package/public_html/
+          cp -R src/assets package/public_html/src/assets
+          cat > package/public_html/INSTALL-HOSTING.txt <<'EOF'
+          PHP 8.2+, PDO MySQL and mbstring required.
+          Import the separately delivered database.sql into an already-created MySQL database.
+          Edit config.php with the hosting database credentials before upload.
+          Do not upload database.sql into public_html.
+          Admin login: /admin/login.php
+          Change the initial admin credentials immediately after first login.
+          EOF
+          cd package && zip -qr ../public_html.zip public_html
+      - name: Upload hosting package
+        uses: actions/upload-artifact@v4
+        with:
+          name: parsimezon-public_html
+          path: public_html.zip
+          retention-days: 14
