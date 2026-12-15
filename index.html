@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پارسی مزون | فروشگاه اینترنتی لباس زنانه و دخترانه</title>
+    <meta
+      name="description"
+      content="خرید اینترنتی انواع مانتو و شکت، شومیز و بلوز، شلوار، دامن، پیراهن و سارافون، کت و شلوار و اکسسوری زنانه از فروشگاه پارسی مزون با ارسال سریع از تهران."
+    />
+    <meta property="og:title" content="پارسی مزون | فروشگاه اینترنتی لباس زنانه و دخترانه" />
+    <meta
+      property="og:description"
+      content="حس خوب یک خرید راحت و مطمئن؛ مجموعه کامل پوشاک زنانه و دخترانه با عکاسی در نور طبیعی و ارسال سراسری."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Dismissible Slim Announcement Bar -->
+    <div id="promo-banner" class="promo-bar" role="region" aria-label="اطلاعیه تخفیف">
+      <div class="container promo-bar-inner">
+        <p class="promo-bar-text">
+          از اینجا با تخفیف خرید کن — ارسال سریع از انبار تهران به سراسر ایران با پست پیشتاز و تیپاکس
+        </p>
+        <button
+          type="button"
+          id="close-promo-btn"
+          class="promo-close-btn"
+          aria-label="بستن نوار اطلاعیه"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn mobile-only"
+          aria-label="باز کردن منوی دسته‌بندی‌ها"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+
+        <!-- Zone 1: Brand Wordmark -->
+        <a href="#top" class="brand-logo" aria-label="صفحه اصلی پارسی مزون">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" rx="4" stroke="#ed1844" stroke-width="2" />
+            <path d="M11 22V10h5.5a4 4 0 0 1 0 8H11" stroke="#242424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="21.5" cy="21.5" r="2" fill="#ed1844" />
+          </svg>
+          <span class="brand-name">پارسی مزون</span>
+        </a>
+
+        <!-- Zone 2: Single-Line Navigation -->
+        <nav class="main-nav desktop-only" aria-label="ناوبری اصلی">
+          <a href="#top" class="nav-link" data-nav="home">خانه</a>
+          <a href="#shop" class="nav-link" data-nav="shop">فروشگاه</a>
+          <a href="#shop" class="nav-link" data-collection-jump="new">جدیدترین‌ها</a>
+          <a href="#shop" class="nav-link" data-collection-jump="bestseller">پرفروش‌ترین‌ها</a>
+          <a href="#shop" class="nav-link nav-link-sale" data-collection-jump="sale">فروش ویژه</a>
+          <a href="#support" class="nav-link">پشتیبانی و راهنما</a>
+        </nav>
+
+        <!-- Zone 3: Search & Action Controls -->
+        <div class="header-actions">
+          <div class="search-box desktop-only">
+            <label for="header-search-input" class="sr-only">جستجوی محصول</label>
+            <input
+              type="search"
+              id="header-search-input"
+              class="search-input"
+              placeholder="جستجوی مانتو، شومیز، کت..."
+              autocomplete="off"
+            />
+            <button type="button" id="header-search-clear" class="search-clear-btn" aria-label="پاک کردن جستجو" hidden>
+              ×
+            </button>
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            id="mobile-search-toggle"
+            class="icon-btn mobile-only"
+            aria-label="جستجو در محصولات"
+            aria-expanded="false"
+            aria-controls="mobile-search-bar"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+
+          <button type="button" id="account-btn" class="header-action-btn" aria-label="حساب کاربری">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 21a8 8 0 0 0-16 0" />
+              <circle cx="12" cy="8" r="4" />
+            </svg>
+            <span class="action-label desktop-only" id="account-btn-label">حساب کاربری</span>
+          </button>
+
+          <button type="button" id="wishlist-btn" class="icon-btn badge-btn" aria-label="علاقه‌مندی‌ها">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8.5 4c2 0 3.5 1 3.5 2.5C12 5 13.5 4 15.5 4c4 0 7 3.5 5.5 7.5-2 5-9 9.5-9 9.5z" />
+            </svg>
+            <span class="count-badge count-badge-muted" id="wishlist-count">۰</span>
+          </button>
+
+          <button
+            type="button"
+            id="cart-open-btn"
+            class="cart-trigger-btn"
+            aria-label="باز کردن سبد خرید"
+          >
+            <div class="cart-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M6 7h12l1 13H5L6 7Z" />
+                <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+              </svg>
+              <span class="count-badge" id="cart-count">۰</span>
+            </div>
+            <span class="cart-subtotal-pill desktop-only" id="header-cart-total">۰ تومان</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Mobile Search Bar -->
+      <div id="mobile-search-bar" class="mobile-search-bar" hidden>
+        <div class="container">
+          <div class="search-box search-box-mobile">
+            <label for="mobile-search-input" class="sr-only">جستجو در فروشگاه</label>
+            <input
+              type="search"
+              id="mobile-search-input"
+              class="search-input"
+              placeholder="نام لباس یا دسته‌بندی را جستجو کنید..."
+              autocomplete="off"
+            />
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Section 1: Storefront Editorial Hero -->
+      <section class="hero-section" aria-label="کالکشن ویژه پارسی مزون">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <span class="hero-kicker">فروشگاه تخصصی پوشاک زنانه و دخترانه</span>
+              <h1 class="hero-title">پارسی مزون؛ حسِ خوبِ یه خرید راحت و مطمئن</h1>
+              <p class="hero-subtitle">
+                مجموعه‌ای از جدیدترین مانتو و شکت، شومیز و بلوز، کت و شلوار مجلسی و پیراهن‌های روزمره. تمامی تصاویر با نور طبیعی ثبت شده‌اند تا رنگ واقعی پارچه را پیش از خرید ببینید.
+              </p>
+              <div class="hero-actions">
+                <a href="#shop" class="btn btn-primary" id="hero-explore-btn">مشاهده همه محصولات</a>
+                <button type="button" class="btn btn-outline" data-collection-jump="sale">
+                  پیشنهادهای فروش ویژه
+                </button>
+              </div>
+              <div class="hero-metrics">
+                <div class="metric-item">
+                  <strong class="metric-value">۱۱</strong>
+                  <span class="metric-label">دسته‌بندی تخصصی پوشاک</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                  <strong class="metric-value">۲۴ تا ۷۲ ساعت</strong>
+                  <span class="metric-label">ارسال سراسری از تهران</span>
+                </div>
+                <div class="metric-divider" aria-hidden="true"></div>
+                <div class="metric-item">
+                  <strong class="metric-value">۱۰۰٪ طبیعی</strong>
+                  <span class="metric-label">عکاسی بدون فیلتر رنگی</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-media">
+              <img
+                src="/src/assets/images/hero_parsi_editorial_1797345925668.jpg"
+                alt="کالکشن بهاره و مجلسی پارسی مزون شامل مانتو ترنچ کتان و شال ابریشمی"
+                class="hero-img"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section class="trust-strip" aria-label="مزیت‌های خرید از پارسی مزون">
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8Z" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+              <div>
+                <h2>ارسال مطمئن از تهران</h2>
+                <p>پست پیشتاز و تیپاکس به سراسر کشور</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <div>
+                <h2>عکاسی با نور طبیعی</h2>
+                <p>نمایش دقیق رنگ و بافت پارچه بدون روتوش</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <div>
+                <h2>ضمانت دوخت و سایز</h2>
+                <p>جدول اندازه‌گیری دقیق در جزئیات هر لباس</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <div>
+                <h2>پشتیبانی آنلاین مستقیم</h2>
+                <p>پاسخگویی سریع در واتساپ و بله</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Storefront Catalog (Categories, Collections, Sorting & Grid) -->
+      <section id="shop" class="catalog-section" aria-label="فهرست محصولات و دسته‌بندی‌ها">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title" id="catalog-heading">فروشگاه و دسته‌بندی محصولات</h2>
+              <p class="section-subtitle">انتخاب از میان کالکشن‌های روزمره، مجلسی، اسپرت و فصل</p>
+            </div>
+            <div class="collection-tabs" role="tablist" aria-label="فیلتر کلکسیون">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-collection="all">
+                همه محصولات
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-collection="new">
+                جدیدترین‌ها
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-collection="bestseller">
+                پرفروش‌ترین‌ها
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-collection="sale">
+                فروش ویژه
+              </button>
+            </div>
+          </div>
+
+          <!-- All 11 Required Persian Categories -->
+          <div class="category-bar" id="category-bar" role="tablist" aria-label="دسته‌بندی پوشاک">
+            <!-- Populated by script.js -->
+          </div>
+
+          <!-- Filter Summary & Price Sort Bar -->
+          <div class="toolbar-row">
+            <div class="toolbar-info">
+              <span id="results-count" class="results-count">در حال بارگذاری...</span>
+              <button type="button" id="reset-filters-btn" class="reset-link-btn" hidden>
+                حذف فیلترها
+              </button>
+            </div>
+            <div class="sort-control">
+              <label for="sort-select" class="sort-label">مرتب‌سازی:</label>
+              <select id="sort-select" class="sort-select">
+                <option value="featured">پیشنهاد پارسی مزون</option>
+                <option value="newest">جدیدترین محصولات</option>
+                <option value="price-asc">ارزان‌ترین قیمت</option>
+                <option value="price-desc">گران‌ترین قیمت</option>
+                <option value="discount">بیشترین درصد تخفیف</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="product-grid" class="product-grid" aria-live="polite">
+            <!-- Populated by script.js -->
+          </div>
+
+          <!-- Empty Filter State -->
+          <div id="empty-state" class="empty-state" hidden>
+            <h3>محصولی با این مشخصات پیدا نشد</h3>
+            <p>عبارت جستجو یا دسته‌بندی انتخابی را تغییر دهید تا سایر لباس‌های موجود نمایش داده شوند.</p>
+            <button type="button" id="empty-reset-btn" class="btn btn-primary">
+              نمایش همه محصولات
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Featured Promotional Collections (2 Clean Split Editorial Banners) -->
+      <section class="promo-collections" aria-label="کالکشن‌های منتخب">
+        <div class="container">
+          <div class="promo-grid">
+            <article class="promo-card">
+              <div class="promo-card-media">
+                <img
+                  src="/src/assets/images/prod_suit_set_1797345926473.jpg"
+                  alt="کالکشن کت و شلوار و ست لباس مجلسی پارسی مزون"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="promo-card-body">
+                <span class="promo-kicker">استایل رسمی و مجلسی</span>
+                <h3>کالکشن کت و شلوار و ست‌های آماده</h3>
+                <p>دوخت مزونی با الگوهای استاندارد ایرانی، مناسب مهمانی، محیط کار و استایل‌های مینیمال.</p>
+                <button type="button" class="btn btn-outline" data-category-jump="کت و شلوار">
+                  مشاهده کت و شلوارها
+                </button>
+              </div>
+            </article>
+
+            <article class="promo-card">
+              <div class="promo-card-media">
+                <img
+                  src="/src/assets/images/prod_accessories_knit_1797345927102.jpg"
+                  alt="تخفیف ویژه بافت، پلیور، شال و کیف پارسی مزون"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="promo-card-body">
+                <span class="promo-kicker promo-kicker-accent">پیشنهاد شگفت‌انگیز فصل</span>
+                <h3>تخفیف‌های ویژه تا ۳۰٪ روی کالکشن منتخب</h3>
+                <p>از بافت و پلیور کشمیری تا شال، روسری و اکسسوری‌های ست‌شده با ارسال فوری.</p>
+                <button type="button" class="btn btn-primary" data-collection-jump="sale">
+                  خرید از حراج ویژه
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Brand Introduction & Customer Support -->
+      <section id="support" class="brand-support-section" aria-label="درباره پارسی مزون و پشتیبانی مشتریان">
+        <div class="container">
+          <div class="brand-support-grid">
+            <div class="brand-story-box">
+              <span class="section-kicker">درباره ما</span>
+              <h2>چرا مشتریان پارسی مزون را انتخاب می‌کنند؟</h2>
+              <p>
+                فروشگاه اینترنتی <strong>پارسی مزون</strong> مرجع تخصصی انتخاب و خرید پوشاک زنانه و دخترانه است. ما تمامی مدل‌ها از مانتو و شکت گرفته تا شومیز، پیراهن و ست‌های مجلسی را با تمرکز بر کیفیت پارچه، تن‌خور دقیق و قیمت منصفانه عرضه می‌کنیم.
+              </p>
+              <p>
+                برای شفافیت کامل در خرید آنلاین، تمام عکس‌ها در نور طبیعی گرفته می‌شوند و فروش ما منحصراً به صورت اینترنتی از انبار مرکزی تهران انجام می‌شود تا سفارش‌ها در کوتاه‌ترین زمان به دست شما برسد.
+              </p>
+
+              <div class="support-channels">
+                <div class="support-channel-card">
+                  <span class="channel-label">پشتیبانی در واتساپ و پیام‌رسان بله</span>
+                  <a href="tel:09308514585" class="channel-value" dir="ltr">۰۹۳۰ ۸۵۱ ۴۵۸۵</a>
+                  <span class="channel-note">پاسخگویی روزهای کاری از ساعت ۱۰ تا ۱۶</span>
+                </div>
+                <div class="support-channel-card">
+                  <span class="channel-label">تلفن انبار مرکزی (تهران)</span>
+                  <a href="tel:02166418476" class="channel-value" dir="ltr">۰۲۱ - ۶۶۴۱ ۸۴۷۶</a>
+                  <span class="channel-note">پیگیری مرسولات پست پیشتاز و تیپاکس</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-box">
+              <span class="section-kicker">پاسخ سوال‌های متداول شما</span>
+              <h3>راهنمای خرید، سایزبندی و ارسال</h3>
+              <div class="faq-list" id="faq-list">
+                <div class="faq-item">
+                  <button type="button" class="faq-trigger" aria-expanded="true">
+                    <span>زمان ارسال سفارش‌ها از تهران چقدر است؟</span>
+                    <span class="faq-plus" aria-hidden="true">−</span>
+                  </button>
+                  <div class="faq-panel">
+                    <p>
+                      سفارش‌های ثبت‌شده در روزهای کاری طی ۱ روز کاری از انبار تهران بسته‌بندی و تحویل پست پیشتاز یا تیپاکس می‌شوند. ارسال برای تهران ۱ تا ۲ روز و شهرستان‌ها ۲ تا ۴ روز کاری زمان می‌برد.
+                    </p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-trigger" aria-expanded="false">
+                    <span>آیا رنگ لباس‌ها دقیقاً مطابق عکس سایت است؟</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-panel" hidden>
+                    <p>
+                      بله؛ تمامی عکاسی‌ها در استودیو پارسی مزون با نور طبیعی و بدون اعمال فیلترهای اغراق‌آمیز انجام می‌شود تا رنگ واقعی پارچه را مشاهده کنید.
+                    </p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-trigger" aria-expanded="false">
+                    <span>هزینه ارسال رایگان شامل چه سفارش‌هایی می‌شود؟</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-panel" hidden>
+                    <p>
+                      برای سفارش‌های بالای ۲,۵۰۰,۰۰۰ تومان ارسال به سراسر ایران کاملاً رایگان است. برای مبالغ کمتر، هزینه ارسال ثابت محاسبه می‌شود.
+                    </p>
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-trigger" aria-expanded="false">
+                    <span>چگونه سایز مناسب خود را انتخاب کنم؟</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </button>
+                  <div class="faq-panel" hidden>
+                    <p>
+                      با زدن دکمه «مشاهده جزئیات» روی هر محصول، راهنمای دقیق اندازه‌گیری (دور سینه، قد کار، جنس پارچه و تن‌خور) را ببینید و پیش از افزودن به سبد خرید، سایز و رنگ دلخواه را انتخاب کنید.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-about">
+            <div class="footer-brand">
+              <span class="brand-name">پارسی مزون</span>
+            </div>
+            <p class="footer-desc">
+              فروشگاه اینترنتی لباس زنانه و دخترانه پارسی مزون؛ عرضه‌کننده انواع مانتو، شومیز، کت و شلوار، پیراهن و اکسسوری با ارسال مطمئن از تهران به سراسر کشور.
+            </p>
+            <div class="footer-contact-lines">
+              <span>واتساپ و بله: ۰۹۳۰۸۵۱۴۵۸۵</span>
+              <span>تلفن انبار تهران: ۰۲۱-۶۶۴۱۸۴۷۶</span>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">دسته‌بندی‌های محبوب</h3>
+            <ul class="footer-links">
+              <li><a href="#shop" data-category-jump="مانتو و شکت">مانتو و شکت</a></li>
+              <li><a href="#shop" data-category-jump="شومیز و بلوز">شومیز و بلوز</a></li>
+              <li><a href="#shop" data-category-jump="کت و شلوار">کت و شلوار</a></li>
+              <li><a href="#shop" data-category-jump="پیراهن و سارافون">پیراهن و سارافون</a></li>
+              <li><a href="#shop" data-category-jump="ست لباس">ست لباس</a></li>
+              <li><a href="#shop" data-category-jump="شال و روسری">شال و روسری</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">دسترسی سریع</h3>
+            <ul class="footer-links">
+              <li><a href="#shop" data-collection-jump="all">همه محصولات فروشگاه</a></li>
+              <li><a href="#shop" data-collection-jump="new">جدیدترین کالکشن</a></li>
+              <li><a href="#shop" data-collection-jump="bestseller">پرفروش‌ترین محصولات</a></li>
+              <li><a href="#shop" data-collection-jump="sale">حراج و فروش ویژه</a></li>
+              <li><a href="#support">راهنمای خرید و پاسخ سوالات</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-trust">
+            <h3 class="footer-heading">اعتماد و تضمین خرید</h3>
+            <div class="trust-seals">
+              <div class="seal-card" title="نماد اعتماد الکترونیکی تایید شده">
+                <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="40" height="40" rx="8" fill="#ffffff" stroke="#e2dfd9" />
+                  <path d="M24 10L35 15V24C35 30.8 30.2 36.7 24 38.5C17.8 36.7 13 30.8 13 24V15L24 10Z" fill="#f7f5f2" stroke="#1e56a0" stroke-width="2" />
+                  <path d="M19 24L22.5 27.5L29.5 20.5" stroke="#ed1844" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>نماد اعتماد الکترونیکی</span>
+              </div>
+              <div class="seal-card" title="ضمانت اصالت و کیفیت پارچه">
+                <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="40" height="40" rx="8" fill="#ffffff" stroke="#e2dfd9" />
+                  <circle cx="24" cy="24" r="11" fill="#f7f5f2" stroke="#242424" stroke-width="2" />
+                  <path d="M19 24L22.5 27.5L29.5 20.5" stroke="#1f7a4c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>ضمانت کیفیت پارچه و دوخت</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>تمامی حقوق مادی و معنوی متعلق به فروشگاه اینترنتی <strong>پارسی مزون</strong> است.</p>
+          <p class="footer-note">قیمت‌ها به تومان و به‌روز هستند.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="drawer-backdrop" hidden>
+      <aside class="mobile-drawer" role="dialog" aria-modal="true" aria-label="منوی فروشگاه">
+        <div class="drawer-header">
+          <span class="brand-name">منوی پارسی مزون</span>
+          <button type="button" id="mobile-drawer-close" class="icon-btn" aria-label="بستن منو">
+            ×
+          </button>
+        </div>
+        <nav class="mobile-nav-list" aria-label="دسته‌بندی‌های موبایل">
+          <a href="#top" class="mobile-nav-link" data-mobile-close>خانه</a>
+          <a href="#shop" class="mobile-nav-link" data-collection-jump="new" data-mobile-close>جدیدترین محصولات</a>
+          <a href="#shop" class="mobile-nav-link" data-collection-jump="bestseller" data-mobile-close>پرفروش‌ترین‌ها</a>
+          <a href="#shop" class="mobile-nav-link mobile-nav-sale" data-collection-jump="sale" data-mobile-close>فروش ویژه</a>
+          <a href="#support" class="mobile-nav-link" data-mobile-close>پشتیبانی و راهنمای خرید</a>
+          <div class="mobile-nav-divider">دسته‌بندی محصولات</div>
+          <div id="mobile-category-links" class="mobile-cat-links">
+            <!-- Populated by script.js -->
+          </div>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Shopping Cart Slide-Over Drawer -->
+    <div id="cart-drawer-backdrop" class="drawer-backdrop" hidden>
+      <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="سبد خرید شما">
+        <div class="drawer-header">
+          <div class="drawer-title-group">
+            <h2>سبد خرید</h2>
+            <span id="drawer-cart-count" class="drawer-count">۰ کالا</span>
+          </div>
+          <button type="button" id="cart-close-btn" class="icon-btn" aria-label="بستن سبد خرید">
+            ×
+          </button>
+        </div>
+
+        <!-- Free Shipping Progress -->
+        <div class="shipping-progress-box" id="shipping-progress-box">
+          <p id="shipping-progress-text" class="shipping-progress-text"></p>
+          <div class="shipping-bar-track">
+            <div id="shipping-bar-fill" class="shipping-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="cart-items-container">
+          <!-- Populated by script.js -->
+        </div>
+
+        <!-- Checkout Form View (shown when user clicks ادامه ثبت سفارش) -->
+        <form id="checkout-form" class="checkout-form" hidden>
+          <div class="checkout-form-header">
+            <h3>تکمیل اطلاعات ارسال</h3>
+            <button type="button" id="back-to-cart-btn" class="text-btn">بازگشت به سبد</button>
+          </div>
+          <div class="form-field">
+            <label for="customer-name">نام و نام خانوادگی</label>
+            <input type="text" id="customer-name" required placeholder="مثال: سارا محمدی" />
+          </div>
+          <div class="form-field">
+            <label for="customer-phone">شماره موبایل</label>
+            <input type="tel" id="customer-phone" required placeholder="09123456789" dir="ltr" />
+          </div>
+          <div class="form-field">
+            <label for="customer-city">استان و شهر</label>
+            <input type="text" id="customer-city" required placeholder="مثال: تهران، منطقه ۶" />
+          </div>
+          <div class="form-field">
+            <label for="customer-address">نشانی دقیق پستی</label>
+            <textarea id="customer-address" rows="2" required placeholder="خیابان، کوچه، پلاک، واحد"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="customer-postal">کد پستی ۱۰ رقمی</label>
+            <input type="text" id="customer-postal" required pattern="[0-9۰-۹]{10}" placeholder="1415512345" dir="ltr" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">ثبت نهایی سفارش</button>
+        </form>
+
+        <!-- Order Confirmed View -->
+        <div id="order-success-view" class="order-success-view" hidden>
+          <div class="success-icon-circle" aria-hidden="true">✓</div>
+          <h3>سفارش شما با موفقیت ثبت شد</h3>
+          <p id="order-success-number" class="order-number"></p>
+          <p class="order-success-desc">
+            جزییات سفارش در بخش «حساب کاربری» ذخیره شد. همکاران ما در انبار تهران مرسوله شما را آماده ارسال می‌کنند.
+          </p>
+          <button type="button" id="order-done-btn" class="btn btn-primary btn-full">ادامه خرید</button>
+        </div>
+
+        <!-- Cart Footer Totals -->
+        <div id="cart-footer" class="cart-footer" hidden>
+          <div class="summary-row">
+            <span>جمع کالاها</span>
+            <span id="cart-subtotal" class="tabular-nums">۰ تومان</span>
+          </div>
+          <div class="summary-row summary-discount" id="cart-discount-row" hidden>
+            <span>سود شما از تخفیف</span>
+            <span id="cart-savings" class="tabular-nums">۰ تومان</span>
+          </div>
+          <div class="summary-row">
+            <span>هزینه ارسال</span>
+            <span id="cart-shipping" class="tabular-nums">۰ تومان</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>مبلغ قابل پرداخت</span>
+            <span id="cart-total" class="tabular-nums">۰ تومان</span>
+          </div>
+          <button type="button" id="proceed-checkout-btn" class="btn btn-primary btn-full">
+            ادامه و ثبت سفارش
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal-backdrop" class="modal-backdrop" hidden>
+      <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="بستن پنجره جزئیات">
+          ×
+        </button>
+        <div id="product-modal-body" class="product-modal-body">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- User Account Modal -->
+    <div id="account-modal-backdrop" class="modal-backdrop" hidden>
+      <div class="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+        <button type="button" id="account-modal-close" class="modal-close-btn" aria-label="بستن حساب کاربری">
+          ×
+        </button>
+        <div id="account-modal-body" class="account-modal-body">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlist-modal-backdrop" class="modal-backdrop" hidden>
+      <div class="account-modal" role="dialog" aria-modal="true" aria-labelledby="wishlist-modal-title">
+        <button type="button" id="wishlist-modal-close" class="modal-close-btn" aria-label="بستن لیست علاقه‌مندی‌ها">
+          ×
+        </button>
+        <div id="wishlist-modal-body" class="account-modal-body">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
