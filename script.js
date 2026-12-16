@@ -145,7 +145,7 @@ const PRODUCTS = [
     fit: "کمربنددار با یقه انگلیسی",
     length: "۱۱۵ سانتی‌متر",
     description:
-      "مانتو ترنچ امضای پارسی مزون با کمربند قابل تنظیم و دوخت تمیز، مناسب استفاده روزمره و استایل‌های مینیمال.",
+      "مانتو ترنچ امضای poshak persian با کمربند قابل تنظیم و دوخت تمیز، مناسب استفاده روزمره و استایل‌های مینیمال.",
   },
   {
     id: 107,
@@ -250,7 +250,7 @@ const PRODUCTS = [
     fit: "قواره بلند و سبک",
     length: "۲۰۰ × ۷۵ سانتی‌متر",
     description:
-      "شال سبک و چهارفصل با بافت تنفس‌پذیر که به خوبی روی سر می‌ایستد و با مانتوها و شومیزهای پارسی مزون ست می‌شود.",
+      "شال سبک و چهارفصل با بافت تنفس‌پذیر که به خوبی روی سر می‌ایستد و با مانتوها و شومیزهای poshak persian ست می‌شود.",
   },
   {
     id: 112,
@@ -283,11 +283,17 @@ const STORAGE_KEYS = {
   ORDERS: "parsimezon_orders_v1",
 };
 
+const COUPONS = {
+  PERSIAN10: { percent: 10, label: "تخفیف ۱۰٪ کالکشن جدید (PERSIAN10)" },
+  VIP20: { percent: 20, label: "تخفیف ۲۰٪ ویژه مشتریان (VIP20)" },
+};
+
 const state = {
   category: "همه محصولات",
   collection: "all",
   sort: "featured",
   search: "",
+  couponCode: null,
   selectedVariants: {}, // { [productId]: { colorIndex, sizeIndex } }
   cart: loadJSON(STORAGE_KEYS.CART, []),
   wishlist: loadJSON(STORAGE_KEYS.WISHLIST, []),
@@ -516,7 +522,7 @@ function renderProducts() {
   emptyState.hidden = true;
 
   grid.innerHTML = items
-    .map((product) => {
+    .map((product, index) => {
       const sel = state.selectedVariants[product.id] || { colorIndex: 0, sizeIndex: 0 };
       const activeColor = product.colors[sel.colorIndex] || product.colors[0];
       const discountPct = getDiscountPercent(product);
@@ -577,8 +583,9 @@ function renderProducts() {
         )
         .join("");
 
+      const staggerMs = Math.min(index * 30, 180);
       return `
-        <article class="product-card" data-product-id="${product.id}">
+        <article class="product-card" data-product-id="${product.id}" style="--stagger: ${staggerMs}ms;">
           <div class="product-media">
             ${mediaHtml}
             ${tagHtml}
@@ -592,6 +599,14 @@ function renderProducts() {
                 <path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8.5 4c2 0 3.5 1 3.5 2.5C12 5 13.5 4 15.5 4c4 0 7 3.5 5.5 7.5-2 5-9 9.5-9 9.5z" />
               </svg>
             </button>
+            <div class="card-quick-overlay">
+              <button type="button" class="quick-overlay-btn quick-overlay-btn-accent" data-add-cart="${product.id}">
+                افزودن فوری
+              </button>
+              <button type="button" class="quick-overlay-btn" data-open-detail="${product.id}">
+                مشاهده سریع
+              </button>
+            </div>
           </div>
           <div class="product-body">
             <div class="product-meta-line">
@@ -660,7 +675,16 @@ function addToCart(productId, colorIndex, sizeIndex, qty = 1) {
 
   saveJSON(STORAGE_KEYS.CART, state.cart);
   renderCart();
+  triggerBadgePop("cart-count");
   showToast(`«${product.name}» به سبد خرید اضافه شد.`);
+}
+
+function triggerBadgePop(elementId) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  el.classList.remove("badge-pop");
+  void el.offsetWidth;
+  el.classList.add("badge-pop");
 }
 
 function updateCartQty(key, delta) {
@@ -685,8 +709,12 @@ function renderCart() {
   const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const originalTotal = state.cart.reduce((sum, item) => sum + item.originalPrice * item.qty, 0);
   const savings = Math.max(0, originalTotal - subtotal);
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-  const grandTotal = subtotal + shipping;
+
+  const activeCoupon = state.couponCode && COUPONS[state.couponCode] ? COUPONS[state.couponCode] : null;
+  const couponDiscount = activeCoupon ? Math.round((subtotal * activeCoupon.percent) / 100) : 0;
+  const discountedSubtotal = Math.max(0, subtotal - couponDiscount);
+  const shipping = subtotal === 0 || discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const grandTotal = discountedSubtotal + shipping;
 
   const headerCount = document.getElementById("cart-count");
   const headerTotal = document.getElementById("header-cart-total");
@@ -782,6 +810,9 @@ function renderCart() {
   const subtotalEl = document.getElementById("cart-subtotal");
   const discountRow = document.getElementById("cart-discount-row");
   const savingsEl = document.getElementById("cart-savings");
+  const couponRow = document.getElementById("cart-coupon-row");
+  const couponLabel = document.getElementById("cart-coupon-label");
+  const couponAmount = document.getElementById("cart-coupon-amount");
   const shippingEl = document.getElementById("cart-shipping");
   const totalEl = document.getElementById("cart-total");
 
@@ -789,6 +820,13 @@ function renderCart() {
   if (discountRow && savingsEl) {
     discountRow.hidden = savings === 0;
     savingsEl.textContent = formatToman(savings);
+  }
+  if (couponRow && couponLabel && couponAmount) {
+    couponRow.hidden = couponDiscount === 0;
+    if (activeCoupon) {
+      couponLabel.textContent = activeCoupon.label;
+      couponAmount.textContent = `− ${formatToman(couponDiscount)}`;
+    }
   }
   if (shippingEl) shippingEl.textContent = shipping === 0 ? "رایگان" : formatToman(shipping);
   if (totalEl) totalEl.textContent = formatToman(grandTotal);
@@ -934,6 +972,28 @@ function renderProductModalContent() {
             )
             .join("")}
         </div>
+        <button type="button" class="size-guide-toggle" id="toggle-size-guide" aria-expanded="false">
+          مشاهده جدول راهنمای سایزبندی (سانتی‌متر)
+        </button>
+        <div id="size-guide-panel" class="size-guide-panel" hidden>
+          <table class="size-guide-table">
+            <thead>
+              <tr>
+                <th>سایز</th>
+                <th>دور سینه</th>
+                <th>دور کمر</th>
+                <th>دور باسن</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>۳۶</td><td>۸۴–۸۸</td><td>۶۶–۷۰</td><td>۹۰–۹۴</td></tr>
+              <tr><td>۳۸</td><td>۸۸–۹۲</td><td>۷۰–۷۴</td><td>۹۴–۹۸</td></tr>
+              <tr><td>۴۰</td><td>۹۲–۹۶</td><td>۷۴–۷۸</td><td>۹۸–۱۰۲</td></tr>
+              <tr><td>۴۲</td><td>۹۶–۱۰۲</td><td>۷۸–۸۴</td><td>۱۰۲–۱۰۸</td></tr>
+              <tr><td>۴۴</td><td>۱۰۲–۱۰۸</td><td>۸۴–۹۰</td><td>۱۰۸–۱۱۴</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div style="display:flex;align-items:center;gap:12px;margin-top:8px;">
@@ -995,7 +1055,7 @@ function openAccountModal(mode = "login") {
     `;
   } else {
     body.innerHTML = `
-      <h2 id="account-modal-title" style="margin:0 0 12px;font-size:19px;">حساب کاربری پارسی مزون</h2>
+      <h2 id="account-modal-title" style="margin:0 0 12px;font-size:19px;">حساب کاربری <span dir="ltr">poshak persian</span></h2>
       <div class="account-tabs">
         <button type="button" class="account-tab ${mode === "login" ? "active" : ""}" data-auth-tab="login">ورود</button>
         <button type="button" class="account-tab ${mode === "register" ? "active" : ""}" data-auth-tab="register">ایجاد حساب کاربری</button>
@@ -1169,22 +1229,54 @@ function initEvents() {
     document.getElementById("cart-footer").hidden = false;
   });
 
+  document.getElementById("coupon-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("coupon-input");
+    const feedback = document.getElementById("coupon-feedback");
+    if (!input || !feedback) return;
+
+    const code = input.value.trim().toUpperCase();
+    if (COUPONS[code]) {
+      state.couponCode = code;
+      feedback.textContent = `کد تخفیف ${code} با موفقیت اعمال شد.`;
+      feedback.className = "coupon-feedback is-valid";
+      feedback.hidden = false;
+      renderCart();
+      showToast("کد تخفیف روی سبد خرید اعمال شد.");
+    } else {
+      state.couponCode = null;
+      feedback.textContent = "کد تخفیف معتبر نیست. کد فعال: PERSIAN10";
+      feedback.className = "coupon-feedback is-error";
+      feedback.hidden = false;
+      renderCart();
+    }
+  });
+
   document.getElementById("checkout-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+    const activeCoupon = state.couponCode && COUPONS[state.couponCode] ? COUPONS[state.couponCode] : null;
+    const couponDiscount = activeCoupon ? Math.round((subtotal * activeCoupon.percent) / 100) : 0;
+    const discountedSubtotal = Math.max(0, subtotal - couponDiscount);
+    const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
     const orderId = `PM-${toPersianDigits(Math.floor(140500 + Math.random() * 89999))}`;
 
     state.orders.unshift({
       id: orderId,
-      total: subtotal + shipping,
+      total: discountedSubtotal + shipping,
       itemsCount: state.cart.reduce((s, i) => s + i.qty, 0),
       date: "امروز",
     });
     saveJSON(STORAGE_KEYS.ORDERS, state.orders);
 
     state.cart = [];
+    state.couponCode = null;
     saveJSON(STORAGE_KEYS.CART, state.cart);
+
+    const feedback = document.getElementById("coupon-feedback");
+    const couponInput = document.getElementById("coupon-input");
+    if (feedback) feedback.hidden = true;
+    if (couponInput) couponInput.value = "";
 
     document.getElementById("checkout-form").hidden = true;
     document.getElementById("order-success-number").textContent = `شماره پیگیری سفارش: ${orderId}`;
@@ -1382,6 +1474,15 @@ function initEvents() {
       renderProductModalContent();
       return;
     }
+    if (target.id === "toggle-size-guide") {
+      const panel = document.getElementById("size-guide-panel");
+      if (panel) {
+        const nextHidden = !panel.hidden;
+        panel.hidden = nextHidden;
+        target.setAttribute("aria-expanded", String(!nextHidden));
+      }
+      return;
+    }
 
     // Auth Modal Tabs & Logout
     const authTab = target.closest("[data-auth-tab]");
@@ -1424,4 +1525,13 @@ document.addEventListener("DOMContentLoaded", () => {
   updateWishlistBadge();
   updateAccountButtonLabel();
   initEvents();
+
+  const headerEl = document.getElementById("site-header");
+  if (headerEl) {
+    const onScroll = () => {
+      headerEl.classList.toggle("is-scrolled", window.scrollY > 12);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 });
