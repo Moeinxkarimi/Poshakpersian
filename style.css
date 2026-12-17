@@ -1690,6 +1690,10 @@ a {
   transition: width 240ms ease;
 }
 
+.cart-items-container[hidden] {
+  display: none !important;
+}
+
 .cart-items-container {
   flex: 1;
   overflow-y: auto;
