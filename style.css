@@ -2277,32 +2277,82 @@ a {
   }
 }
 
-/* ---------- Responsive overflow and centered overlay fixes ---------- */
-html,
-body {
+/* ---------- Mobile viewport and overlay corrections ---------- */
+html {
   width: 100%;
   max-width: 100%;
-  overflow-x: clip;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
-body,
-main,
-section,
-.container,
-.header-inner,
-.hero-grid,
-.product-grid,
-.promo-grid,
-.footer-grid {
+body {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* Keep every major page region inside the actual viewport. */
+#top,
+body > #promo-banner,
+body > .site-header,
+body > main,
+body > .site-footer {
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
 }
 
 .container {
-  width: min(100%, var(--container-max));
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
 }
 
+main,
+section,
+.hero-grid,
+.hero-content,
+.product-grid,
+.promo-grid,
+.footer-grid,
+.header-inner {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hero-title,
+.hero-subtitle,
+.section-title,
+.section-subtitle {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Product columns are controlled by the original responsive breakpoints. */
 .product-grid {
-  grid-template-columns: repeat(1, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 540px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .product-card,
@@ -2318,7 +2368,7 @@ section,
 .modal-backdrop {
   box-sizing: border-box;
   padding: 16px;
-  overflow-y: auto;
+  overflow: auto;
   align-items: center;
   justify-content: center;
 }
