@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check script.js
       - name: Prepare static website
         run: |
           mkdir -p _site/src
