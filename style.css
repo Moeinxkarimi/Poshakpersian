@@ -2551,3 +2551,57 @@ section,
     padding: 3px;
   }
 }
+
+
+/* Put the cart in a dedicated, guaranteed-visible slot on mobile. */
+@media (max-width: 1023px) {
+  .header-inner {
+    position: relative;
+    padding-left: 48px;
+    padding-right: 8px;
+    gap: 4px;
+  }
+
+  #cart-open-btn {
+    position: absolute !important;
+    left: 8px !important;
+    right: auto !important;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 4px !important;
+    margin: 0 !important;
+    z-index: 5;
+    flex: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #fff;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--radius-sm);
+  }
+
+  .header-actions {
+    padding-left: 0;
+    gap: 1px;
+  }
+
+  .header-actions .icon-btn,
+  .header-actions .header-action-btn {
+    width: 32px;
+    min-width: 32px;
+    flex-basis: 32px;
+    padding: 3px;
+  }
+
+  .brand-logo {
+    gap: 3px;
+  }
+
+  .brand-name {
+    font-size: clamp(11px, 3vw, 14px);
+  }
+}
