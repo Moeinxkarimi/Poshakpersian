@@ -1328,34 +1328,9 @@ function initEvents() {
 
   document.getElementById("checkout-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const activeCoupon = state.couponCode && COUPONS[state.couponCode] ? COUPONS[state.couponCode] : null;
-    const couponDiscount = activeCoupon ? Math.round((subtotal * activeCoupon.percent) / 100) : 0;
-    const discountedSubtotal = Math.max(0, subtotal - couponDiscount);
-    const shipping = discountedSubtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-    const orderId = `PM-${toPersianDigits(Math.floor(140500 + Math.random() * 89999))}`;
-
-    state.orders.unshift({
-      id: orderId,
-      total: discountedSubtotal + shipping,
-      itemsCount: state.cart.reduce((s, i) => s + i.qty, 0),
-      date: "امروز",
-    });
-    saveJSON(STORAGE_KEYS.ORDERS, state.orders);
-
-    state.cart = [];
-    state.couponCode = null;
-    saveJSON(STORAGE_KEYS.CART, state.cart);
-
-    const feedback = document.getElementById("coupon-feedback");
-    const couponInput = document.getElementById("coupon-input");
-    if (feedback) feedback.hidden = true;
-    if (couponInput) couponInput.value = "";
-
-    document.getElementById("checkout-form").hidden = true;
-    document.getElementById("order-success-number").textContent = `شماره پیگیری سفارش: ${orderId}`;
-    document.getElementById("order-success-view").hidden = false;
-    renderCart();
+    // Do not simulate a successful order. The secure checkout endpoint is deployed,
+    // but the live product catalogue and server-backed cart still need real inventory.
+    showToast("ثبت آنلاین سفارش هنوز فعال نشده است؛ محصولات و موجودی فروشگاه باید ابتدا در سامانه ثبت شوند. سفارش شما ثبت نشد.");
   });
 
   document.getElementById("order-done-btn")?.addEventListener("click", () => {
