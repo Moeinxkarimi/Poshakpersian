@@ -423,8 +423,20 @@ function showToast(message) {
 }
 
 // ---------- Filtering & Sorting ----------
+function normalizePersianSearch(value) {
+  return String(value)
+    .normalize("NFKC")
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
 function getFilteredProducts() {
-  const q = state.search.trim().toLowerCase();
+  const q = normalizePersianSearch(state.search);
 
   const filtered = PRODUCTS.filter((p) => {
     if (state.category !== "همه محصولات" && p.category !== state.category) {
@@ -434,7 +446,7 @@ function getFilteredProducts() {
       return false;
     }
     if (q) {
-      const haystack = `${p.name} ${p.category} ${p.description} ${p.fabric}`.toLowerCase();
+      const haystack = normalizePersianSearch(`${p.name} ${p.category} ${p.description} ${p.fabric}`);
       if (!haystack.includes(q)) return false;
     }
     return true;
@@ -728,15 +740,15 @@ function renderCart() {
   const progressText = document.getElementById("shipping-progress-text");
   const progressFill = document.getElementById("shipping-bar-fill");
   if (progressText && progressFill) {
-    if (subtotal === 0) {
+    if (discountedSubtotal === 0) {
       progressText.textContent = `ارسال رایگان برای سفارش‌های بالای ${formatToman(FREE_SHIPPING_THRESHOLD)}`;
       progressFill.style.width = "0%";
-    } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+    } else if (discountedSubtotal >= FREE_SHIPPING_THRESHOLD) {
       progressText.textContent = "تبریک! ارسال سفارش شما به سراسر ایران رایگان است.";
       progressFill.style.width = "100%";
     } else {
-      const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
-      const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      const remaining = FREE_SHIPPING_THRESHOLD - discountedSubtotal;
+      const pct = Math.min(100, Math.round((discountedSubtotal / FREE_SHIPPING_THRESHOLD) * 100));
       progressText.textContent = `تا ارسال رایگان فقط ${formatToman(remaining)} دیگر باقی مانده است.`;
       progressFill.style.width = `${pct}%`;
     }
@@ -1071,11 +1083,11 @@ function openAccountModal(mode = "login") {
         }
         <div class="form-field">
           <label for="auth-phone">شماره موبایل</label>
-          <input type="tel" id="auth-phone" required placeholder="09123456789" dir="ltr" />
+          <input type="tel" id="auth-phone" required pattern="09[0-9۰-۹٠-٩]{9}" title="شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد." placeholder="09123456789" dir="ltr" />
         </div>
         <div class="form-field">
           <label for="auth-pass">رمز عبور</label>
-          <input type="password" id="auth-pass" required placeholder="حداقل ۶ کاراکتر" dir="ltr" />
+          <input type="password" id="auth-pass" required minlength="6" placeholder="حداقل ۶ کاراکتر" dir="ltr" />
         </div>
         <button type="submit" class="btn btn-primary btn-full">
           ${mode === "login" ? "ورود به حساب" : "ثبت‌نام و ورود"}
