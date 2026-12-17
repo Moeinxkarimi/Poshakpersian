@@ -2639,3 +2639,9 @@ section,
     justify-content: center;
   }
 }
+
+
+@media (max-width: 1023px) {
+  /* Use the dedicated mobile button only; desktop cart stays in desktop actions. */
+  #cart-open-btn { display: none !important; }
+}
