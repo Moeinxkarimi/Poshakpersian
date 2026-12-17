@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const sb = createClient("https://vhltcmdutueedsbcqiqt.supabase.co", "sb_publishable_RBOxYUI-JYrgxGjDQBwQKw_LxFgdSaG");
 let sentEmail = ""; let sentName = ""; let mode = "login";
 const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"\']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[c]));
 function showAccount() {
   const back = $("account-modal-backdrop"), body = $("account-modal-body"); if (!back || !body) return;
   sb.auth.getUser().then(({data}) => {
@@ -9,7 +10,7 @@ function showAccount() {
     if (user) {
       body.innerHTML = '<div class="account-profile-card"><h2>حساب کاربری</h2><p>ایمیل تأییدشده: <b dir="ltr">' + user.email + '</b></p><button id="sb-logout" class="btn btn-outline" type="button">خروج از حساب</button></div>';
     } else {
-      body.innerHTML = '<h2>حساب کاربری</h2><div class="account-tabs"><button type="button" data-sb-mode="login" class="account-tab '+(mode==="login"?"active":"")+'>ورود</button><button type="button" data-sb-mode="register" class="account-tab '+(mode==="register"?"active":"")+'>ایجاد حساب</button></div><form id="sb-auth-form" style="display:grid;gap:12px">' + (mode==="register" ? '<label>نام و نام خانوادگی<input id="sb-name" maxlength="80" required></label>' : '') + '<label>ایمیل<input id="sb-email" type="email" dir="ltr" autocomplete="email" required value="' + sentEmail + '" ' + (sentEmail?"readonly":"") + '></label>' + (sentEmail ? '<label>کد ۶ رقمی<input id="sb-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required dir="ltr"></label>' : '') + '<button class="btn btn-primary" type="submit">' + (sentEmail?"تأیید کد و ورود":"ارسال کد به ایمیل") + '</button><p id="sb-message" role="status"></p></form>';
+      body.innerHTML = '<h2>حساب کاربری</h2><div class="account-tabs"><button type="button" data-sb-mode="login" class="account-tab '+(mode==="login"?"active":"")+'">ورود</button><button type="button" data-sb-mode="register" class="account-tab '+(mode==="register"?"active":"")+'">ایجاد حساب</button></div><form id="sb-auth-form" style="display:grid;gap:12px">' + (mode==="register" ? '<label>نام و نام خانوادگی<input id="sb-name" maxlength="80" required></label>' : '') + '<label>ایمیل<input id="sb-email" type="email" dir="ltr" autocomplete="email" required value="' + esc(sentEmail) + '" ' + (sentEmail?"readonly":"") + '></label>' + (sentEmail ? '<label>کد ۶ رقمی<input id="sb-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required dir="ltr"></label>' : '') + '<button class="btn btn-primary" type="submit">' + (sentEmail?"تأیید کد و ورود":"ارسال کد به ایمیل") + '</button><p id="sb-message" role="status"></p></form>';
     }
     back.hidden = false;
   });
