@@ -1083,7 +1083,7 @@ function openAccountModal(mode = "login") {
         }
         <div class="form-field">
           <label for="auth-phone">شماره موبایل</label>
-          <input type="tel" id="auth-phone" required pattern="09[0-9۰-۹٠-٩]{9}" title="شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد." placeholder="09123456789" dir="ltr" />
+          <input type="tel" id="auth-phone" required pattern="(?:09|۰۹|٠٩)[0-9۰-۹٠-٩]{9}" title="شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد." placeholder="09123456789" dir="ltr" />
         </div>
         <div class="form-field">
           <label for="auth-pass">رمز عبور</label>
@@ -1120,12 +1120,12 @@ function closeCartDrawer() {
 }
 
 function closeAllOverlays() {
-  document.getElementById("mobile-drawer").hidden = true;
+  ["mobile-drawer", "product-modal-backdrop", "account-modal-backdrop", "wishlist-modal-backdrop"].forEach((id) => {
+    const overlay = document.getElementById(id);
+    if (overlay) overlay.hidden = true;
+  });
   document.getElementById("mobile-menu-btn")?.setAttribute("aria-expanded", "false");
   closeCartDrawer();
-  document.getElementById("product-modal-backdrop").hidden = true;
-  document.getElementById("account-modal-backdrop").hidden = true;
-  document.getElementById("wishlist-modal-backdrop").hidden = true;
 }
 
 // ---------- Filter Helpers ----------
