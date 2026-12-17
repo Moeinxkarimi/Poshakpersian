@@ -27,7 +27,7 @@ const PRODUCTS = [
     category: "مانتو و شکت",
     price: 2198000,
     originalPrice: 2680000,
-    image: import.meta.env.BASE_URL + "src/assets/images/prod_manto_shacket_1797345927026.jpg",
+    image: "./src/assets/images/prod_manto_shacket_1797345927026.jpg",
     svgType: null,
     colors: [
       { name: "سبز سدری", hex: "#7e876c" },
@@ -48,7 +48,7 @@ const PRODUCTS = [
     category: "شومیز و بلوز",
     price: 1398000,
     originalPrice: null,
-    image: import.meta.env.BASE_URL + "src/assets/images/prod_shomiz_blouse_1797345928047.jpg",
+    image: "./src/assets/images/prod_shomiz_blouse_1797345928047.jpg",
     svgType: null,
     colors: [
       { name: "سفید مرواریدی", hex: "#f4f1ea" },
@@ -69,7 +69,7 @@ const PRODUCTS = [
     category: "کت و شلوار",
     price: 3768000,
     originalPrice: 4250000,
-    image: import.meta.env.BASE_URL + "src/assets/images/prod_suit_set_1797345926473.jpg",
+    image: "./src/assets/images/prod_suit_set_1797345926473.jpg",
     svgType: null,
     colors: [
       { name: "موکا روشن", hex: "#9b836c" },
@@ -90,7 +90,7 @@ const PRODUCTS = [
     category: "پیراهن و سارافون",
     price: 1898000,
     originalPrice: 2290000,
-    image: import.meta.env.BASE_URL + "src/assets/images/prod_dress_sarafan_1797345925684.jpg",
+    image: "./src/assets/images/prod_dress_sarafan_1797345925684.jpg",
     svgType: null,
     colors: [
       { name: "زرشکی تیره", hex: "#6a1d2f" },
@@ -111,7 +111,7 @@ const PRODUCTS = [
     category: "بافت و پلیور",
     price: 1248000,
     originalPrice: 1580000,
-    image: import.meta.env.BASE_URL + "src/assets/images/prod_accessories_knit_1797345927102.jpg",
+    image: "./src/assets/images/prod_accessories_knit_1797345927102.jpg",
     svgType: null,
     colors: [
       { name: "کاراملی", hex: "#a97e57" },
@@ -132,7 +132,7 @@ const PRODUCTS = [
     category: "مانتو و شکت",
     price: 2698000,
     originalPrice: null,
-    image: import.meta.env.BASE_URL + "src/assets/images/hero_parsi_editorial_1797345925668.jpg",
+    image: "./src/assets/images/hero_parsi_editorial_1797345925668.jpg",
     svgType: null,
     colors: [
       { name: "خاکی شنی", hex: "#c7ab88" },
