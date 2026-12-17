@@ -596,7 +596,7 @@
           </div>
           <div class="form-field">
             <label for="customer-phone">شماره موبایل</label>
-            <input type="tel" id="customer-phone" required placeholder="09123456789" dir="ltr" />
+            <input type="tel" id="customer-phone" required pattern="09[0-9۰-۹٠-٩]{9}" title="شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد." placeholder="09123456789" dir="ltr" />
           </div>
           <div class="form-field">
             <label for="customer-city">استان و شهر</label>
@@ -608,7 +608,7 @@
           </div>
           <div class="form-field">
             <label for="customer-postal">کد پستی ۱۰ رقمی</label>
-            <input type="text" id="customer-postal" required pattern="[0-9۰-۹]{10}" placeholder="1415512345" dir="ltr" />
+            <input type="text" id="customer-postal" required pattern="[0-9۰-۹٠-٩]{10}" placeholder="1415512345" dir="ltr" />
           </div>
           <button type="submit" class="btn btn-primary btn-full">ثبت نهایی سفارش</button>
         </form>
