@@ -789,9 +789,11 @@ function renderCart() {
 
   const headerCount = document.getElementById("cart-count");
   const headerTotal = document.getElementById("header-cart-total");
+  const mobileHeaderCount = document.getElementById("mobile-cart-count");
   const drawerCount = document.getElementById("drawer-cart-count");
 
   if (headerCount) headerCount.textContent = toPersianDigits(totalCount);
+  if (mobileHeaderCount) mobileHeaderCount.textContent = toPersianDigits(totalCount);
   if (headerTotal) headerTotal.textContent = formatToman(subtotal);
   if (drawerCount) drawerCount.textContent = `${toPersianDigits(totalCount)} کالا`;
 
@@ -1279,6 +1281,7 @@ function initEvents() {
 
   // Cart Drawer buttons
   document.getElementById("cart-open-btn")?.addEventListener("click", openCartDrawer);
+  document.getElementById("mobile-cart-open-btn")?.addEventListener("click", openCartDrawer);
   document.getElementById("cart-close-btn")?.addEventListener("click", closeCartDrawer);
 
   document.getElementById("proceed-checkout-btn")?.addEventListener("click", () => {
