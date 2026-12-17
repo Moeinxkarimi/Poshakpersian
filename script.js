@@ -295,10 +295,10 @@ const state = {
   search: "",
   couponCode: null,
   selectedVariants: {}, // { [productId]: { colorIndex, sizeIndex } }
-  cart: loadJSON(STORAGE_KEYS.CART, []),
-  wishlist: loadJSON(STORAGE_KEYS.WISHLIST, []),
-  user: loadJSON(STORAGE_KEYS.USER, null),
-  orders: loadJSON(STORAGE_KEYS.ORDERS, []),
+  cart: sanitizeCart(loadJSON(STORAGE_KEYS.CART, [])),
+  wishlist: sanitizeWishlist(loadJSON(STORAGE_KEYS.WISHLIST, [])),
+  user: sanitizeUser(loadJSON(STORAGE_KEYS.USER, null)),
+  orders: sanitizeOrders(loadJSON(STORAGE_KEYS.ORDERS, [])),
 };
 
 // Initialize default color/size selections
@@ -321,6 +321,65 @@ function saveJSON(key, value) {
   } catch {
     // ignore storage quota errors
   }
+}
+
+function sanitizeCart(value) {
+  if (!Array.isArray(value)) return [];
+  return value.map((item) => {
+    if (!item || typeof item !== "object") return null;
+    const product = PRODUCTS.find((p) => p.id === Number(item.productId));
+    if (!product) return null;
+    const color = product.colors.find((c) => c.name === item.colorName) || product.colors[0];
+    const size = product.sizes.includes(item.size) ? item.size : product.sizes[0];
+    const qty = Math.floor(Number(item.qty));
+    if (!Number.isFinite(qty) || qty < 1 || qty > 99) return null;
+    const key = `${product.id}__${color.name}__${size}`;
+    return {
+      key,
+      productId: product.id,
+      name: product.name,
+      category: product.category,
+      price: product.price,
+      originalPrice: product.originalPrice || product.price,
+      colorName: color.name,
+      colorHex: color.hex,
+      size,
+      image: product.image,
+      svgType: product.svgType,
+      qty,
+    };
+  }).filter(Boolean);
+}
+
+function sanitizeWishlist(value) {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.map(Number).filter((id) => PRODUCTS.some((p) => p.id === id)))];
+}
+
+function sanitizeUser(value) {
+  if (!value || typeof value !== "object") return null;
+  const name = typeof value.name === "string" ? value.name.trim().slice(0, 80) : "";
+  const phone = typeof value.phone === "string" ? value.phone.trim().slice(0, 20) : "";
+  return name && phone ? { name, phone } : null;
+}
+
+function sanitizeOrders(value) {
+  if (!Array.isArray(value)) return [];
+  return value.filter((order) => order && typeof order === "object" &&
+    typeof order.id === "string" && Number.isFinite(Number(order.total)) &&
+    Number.isFinite(Number(order.itemsCount)) && Number(order.itemsCount) > 0
+  ).slice(0, 100).map((order) => ({
+    id: String(order.id).slice(0, 40),
+    total: Math.max(0, Number(order.total)),
+    itemsCount: Math.max(1, Math.floor(Number(order.itemsCount))),
+    date: typeof order.date === "string" ? order.date.slice(0, 40) : "",
+  }));
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
 }
 
 // ---------- Persian Number & Price Utilities ----------
@@ -1041,10 +1100,10 @@ function openAccountModal(mode = "login") {
     body.innerHTML = `
       <div class="account-profile-card">
         <div style="display:flex;align-items:center;justify-content:space-between;">
-          <h2 id="account-modal-title" style="margin:0;font-size:19px;">سلام، ${state.user.name}</h2>
+          <h2 id="account-modal-title" style="margin:0;font-size:19px;">سلام، ${escapeHTML(state.user.name)}</h2>
           <button type="button" id="logout-btn" class="text-btn">خروج از حساب</button>
         </div>
-        <div style="font-size:13.5px;color:var(--text-secondary);">شماره تماس: <span dir="ltr">${state.user.phone}</span></div>
+        <div style="font-size:13.5px;color:var(--text-secondary);">شماره تماس: <span dir="ltr">${escapeHTML(state.user.phone)}</span></div>
         <h3 style="margin:8px 0 4px;font-size:15px;">سفارش‌های ثبت‌شده شما</h3>
         ${
           state.orders.length === 0
@@ -1054,7 +1113,7 @@ function openAccountModal(mode = "login") {
                   (o) => `
               <div class="order-history-item">
                 <div style="display:flex;justify-content:space-between;font-weight:700;">
-                  <span>کد پیگیری: ${o.id}</span>
+                  <span>کد پیگیری: ${escapeHTML(o.id)}</span>
                   <span>${formatToman(o.total)}</span>
                 </div>
                 <div style="color:var(--text-secondary);margin-top:4px;">${toPersianDigits(o.itemsCount)} کالا · وضعیت: در حال پردازش در انبار تهران</div>
@@ -1257,7 +1316,7 @@ function initEvents() {
       showToast("کد تخفیف روی سبد خرید اعمال شد.");
     } else {
       state.couponCode = null;
-      feedback.textContent = "کد تخفیف معتبر نیست. کد فعال: PERSIAN10";
+      feedback.textContent = "کد تخفیف معتبر نیست. کدهای فعال: PERSIAN10 و VIP20";
       feedback.className = "coupon-feedback is-error";
       feedback.hidden = false;
       renderCart();
